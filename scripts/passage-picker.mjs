@@ -26,10 +26,11 @@ function normalize(text, code) {
     .replace(/[\u00ad\ufeff\u200b\u200c\u200e\u200f\u2060]/gu, '')
     .replace(/\[[^\]]{0,40}\]/gu, '')
     .replace(/\s+/gu, ' ');
-  if (code === 'hi') value = value.replace(/\|/gu, '।').replace(/\s+।/gu, '।').replace(/।(?=[^\s"')])/gu, '। ');
+  // Devanagari digits need Alt codes in Kruti Dev, so ordinary ones are used.
+  if (code === 'hi') value = value.replace(/[०-९]/gu, (digit) => String(digit.charCodeAt(0) - 0x966)).replace(/।(?:\s*।)+/gu, '।').replace(/\|/gu, '।').replace(/\s+।/gu, '।').replace(/।(?=[^\s"')])/gu, '। ').replace(/।(?:\s*।)+/gu, '।');
   // Parentheses mostly hold pronunciations and foreign scripts: awkward to type, safe to drop.
   for (let pass = 0; pass < 3; pass += 1) value = value.replace(/\s?\([^()]*\)/gu, '');
-  return value.replace(/\s+([,.;:!?])/gu, '$1').replace(/"\s*"/gu, '').trim();
+  return value.replace(/।(?:\s*।)+/gu, '।').replace(/\s+([,.;:!?])/gu, '$1').replace(/"\s*"/gu, '').trim();
 }
 
 const segmenters = new Map();

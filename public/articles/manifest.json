@@ -1,0 +1,10 @@
+{
+  "perLanguage": 200,
+  "levels": 5,
+  "languages": [
+    "en",
+    "hi"
+  ],
+  "readershipDays": 60,
+  "builtAt": "2026-12-27"
+}
